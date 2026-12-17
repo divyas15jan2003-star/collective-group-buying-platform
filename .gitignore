@@ -145,3 +145,7 @@ test-results/
 *.pid
 *.seed
 *.pid.lock
+
+# Local source-code backups
+*.backup
+*.backup-*
