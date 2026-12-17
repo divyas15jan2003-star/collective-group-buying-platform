@@ -1,0 +1,147 @@
+
+# ==========================================
+# COLLECTIVE - Git Ignore
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+.DS_Store
+
+# Django test and coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+.nox/
+coverage.xml
+nosetests.xml
+
+# Node.js / React / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment-specific frontend files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+!frontend/.env.sample
+!frontend/.env.template
+
+# Build and temporary files
+.tmp/
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+
+# Database backups and dumps
+*.sql
+*.sql.gz
+*.dump
+*.backup
+*.bak
+
+# Project backups and archives
+*-BACKUP-*/
+*-backup-*/
+backup/
+backups/
+*.zip
+
+# Docker local data
+.docker/
+docker-data/
+postgres-data/
+redis-data/
+
+# IDE and editor
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Logs
+logs/
+*.log
+
+# Test artifacts
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Local generated files
+*.local
+*.pid
+*.seed
+*.pid.lock

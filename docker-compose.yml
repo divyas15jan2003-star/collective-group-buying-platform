@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-collective}
+      POSTGRES_USER: ${DB_USER:-collective}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-collective_local_password}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-collective} -d ${DB_NAME:-collective}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    build: ./backend
+    command: sh -c "python manage.py makemigrations core --noinput && python manage.py migrate --noinput && python manage.py repair_group_schema && python manage.py runserver 0.0.0.0:8000"
+    env_file: .env
+    volumes: [./backend:/app]
+    ports: ["8000:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  celery:
+    build: ./backend
+    command: celery -A config worker -l info
+    env_file: .env
+    volumes: [./backend:/app]
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  frontend:
+    build: ./frontend
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
+      VITE_LOCATION_API_URL: ${VITE_LOCATION_API_URL:-https://india-lgd-index-api.vercel.app/v1}
+    volumes: [./frontend:/app, /app/node_modules]
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  postgres_data:

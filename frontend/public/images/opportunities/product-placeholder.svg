@@ -1,0 +1,13 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#edf3ef"/>
+      <stop offset="100%" stop-color="#dce8e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#bg)"/>
+  <rect x="470" y="220" width="260" height="210" rx="28" fill="#ffffff" opacity=".75"/>
+  <path d="M530 350l65-75 48 52 30-35 45 58H530z" fill="#9aafa2"/>
+  <circle cx="620" cy="280" r="17" fill="#b5c8bc"/>
+  <text x="600" y="490" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#496457">Product image coming soon</text>
+</svg>
